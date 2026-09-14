@@ -5,36 +5,61 @@ const path = require("path");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Change this in Render Environment Variables
-const ADMIN_TOKEN = process.env.ADMIN_TOKEN || "change-this-admin-token";
+const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Serve frontend
 app.use(express.static(path.join(__dirname, "public")));
 
-// In-memory license storage
 const licenses = new Map();
 
-
-// Generate secure license key
 function generateKey() {
   const random = crypto.randomBytes(12).toString("hex").toUpperCase();
 
   return `LIC-${random.slice(0, 4)}-${random.slice(4, 8)}-${random.slice(8, 12)}-${random.slice(12, 16)}-${random.slice(16, 24)}`;
 }
 
-
-// Check admin authorization
 function isAdmin(req) {
   const token = req.headers["x-admin-token"];
-  return token && token === ADMIN_TOKEN;
+
+  return Boolean(
+    ADMIN_TOKEN &&
+    token &&
+    token === ADMIN_TOKEN
+  );
 }
 
 
-// Admin: Generate license
+/* =========================
+   ADMIN LOGIN CHECK
+========================= */
+
+app.get("/api/admin/verify", (req, res) => {
+
+  if (!isAdmin(req)) {
+    return res.status(401).json({
+      success: false,
+      authenticated: false,
+      message: "Invalid admin token"
+    });
+  }
+
+  res.json({
+    success: true,
+    authenticated: true,
+    message: "Authentication successful"
+  });
+
+});
+
+
+/* =========================
+   GENERATE LICENSE
+========================= */
+
 app.post("/api/licenses", (req, res) => {
+
   if (!isAdmin(req)) {
     return res.status(401).json({
       success: false,
@@ -44,7 +69,11 @@ app.post("/api/licenses", (req, res) => {
 
   const days = Number(req.body.days || 30);
 
-  if (!Number.isInteger(days) || days < 1 || days > 3650) {
+  if (
+    !Number.isInteger(days) ||
+    days < 1 ||
+    days > 3650
+  ) {
     return res.status(400).json({
       success: false,
       message: "Invalid expiry days"
@@ -54,7 +83,7 @@ app.post("/api/licenses", (req, res) => {
   const key = generateKey();
 
   const license = {
-    key,
+    key: key,
     createdAt: new Date().toISOString(),
     expiresAt: new Date(
       Date.now() + days * 24 * 60 * 60 * 1000
@@ -66,13 +95,18 @@ app.post("/api/licenses", (req, res) => {
 
   res.json({
     success: true,
-    license
+    license: license
   });
+
 });
 
 
-// Admin: Get all licenses
+/* =========================
+   GET LICENSES
+========================= */
+
 app.get("/api/licenses", (req, res) => {
+
   if (!isAdmin(req)) {
     return res.status(401).json({
       success: false,
@@ -84,11 +118,16 @@ app.get("/api/licenses", (req, res) => {
     success: true,
     licenses: Array.from(licenses.values())
   });
+
 });
 
 
-// Admin: Delete/revoke license
+/* =========================
+   DELETE LICENSE
+========================= */
+
 app.delete("/api/licenses/:key", (req, res) => {
+
   if (!isAdmin(req)) {
     return res.status(401).json({
       success: false,
@@ -109,13 +148,18 @@ app.delete("/api/licenses/:key", (req, res) => {
 
   res.json({
     success: true,
-    message: "License deleted"
+    message: "License revoked successfully"
   });
+
 });
 
 
-// Client: Verify license
+/* =========================
+   CLIENT LICENSE VERIFY
+========================= */
+
 app.post("/api/license/verify", (req, res) => {
+
   const key = String(req.body.key || "").trim();
 
   if (!key) {
@@ -158,24 +202,41 @@ app.post("/api/license/verify", (req, res) => {
     message: "License valid",
     expiresAt: license.expiresAt
   });
+
 });
 
 
-// Health check
+/* =========================
+   SERVER STATUS
+========================= */
+
 app.get("/api/status", (req, res) => {
+
   res.json({
     online: true,
-    service: "License Panel"
+    service: "Cyber License Panel"
   });
+
 });
 
 
-// Frontend
+/* =========================
+   FRONTEND
+========================= */
+
 app.get("*", (req, res) => {
-  res.sendFile(path.join(__dirname, "public", "index.html"));
+
+  res.sendFile(
+    path.join(__dirname, "public", "index.html")
+  );
+
 });
 
 
 app.listen(PORT, () => {
-  console.log(`License Panel running on port ${PORT}`);
+
+  console.log(
+    `Cyber License Panel running on port ${PORT}`
+  );
+
 });
