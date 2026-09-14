@@ -1,4 +1,5 @@
 const express = require("express");
+const path = require("path");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -6,22 +7,22 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Serve panel files
+app.use(express.static(path.join(__dirname, "public")));
+
+// Main panel
 app.get("/", (req, res) => {
-  res.send(`
-    <!DOCTYPE html>
-    <html>
-      <head>
-        <title>BGMI Loader Panel</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      </head>
-      <body>
-        <h1>BGMI Loader Panel</h1>
-        <p>Panel is running successfully.</p>
-      </body>
-    </html>
-  `);
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
+// Health check
+app.get("/api/status", (req, res) => {
+  res.json({
+    status: "online",
+    message: "BGMI Loader Panel is running"
+  });
 });
 
 app.listen(PORT, () => {
-  console.log(`Panel running on port ${PORT}`);
+  console.log(`BGMI Loader Panel running on port ${PORT}`);
 });
