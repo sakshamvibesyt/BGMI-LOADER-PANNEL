@@ -13,11 +13,22 @@ app.use(express.static(path.join(__dirname, "public")));
 
 const licenses = new Map();
 
-function generateKey() {
-  const random = crypto.randomBytes(12).toString("hex").toUpperCase();
+/* =========================
+   LICENSE KEY GENERATOR
+   Format:
+   SAKSHAM-ADMIN-B52A-695B2677
+   ========================= */
 
-  return `LIC-${random.slice(0, 4)}-${random.slice(4, 8)}-${random.slice(8, 12)}-${random.slice(12, 16)}-${random.slice(16, 24)}`;
+function generateKey() {
+  const part1 = crypto.randomBytes(2).toString("hex").toUpperCase();
+  const part2 = crypto.randomBytes(4).toString("hex").toUpperCase();
+
+  return `SAKSHAM-ADMIN-${part1}-${part2}`;
 }
+
+/* =========================
+   ADMIN AUTHENTICATION
+   ========================= */
 
 function isAdmin(req) {
   const token = req.headers["x-admin-token"];
@@ -29,7 +40,10 @@ function isAdmin(req) {
   );
 }
 
-/* ADMIN VERIFY */
+/* =========================
+   ADMIN VERIFY
+   ========================= */
+
 app.get("/api/admin/verify", (req, res) => {
   if (!isAdmin(req)) {
     return res.status(401).json({
@@ -45,7 +59,10 @@ app.get("/api/admin/verify", (req, res) => {
   });
 });
 
-/* GENERATE LICENSE */
+/* =========================
+   GENERATE LICENSE
+   ========================= */
+
 app.post("/api/licenses", (req, res) => {
   if (!isAdmin(req)) {
     return res.status(401).json({
@@ -55,9 +72,15 @@ app.post("/api/licenses", (req, res) => {
   }
 
   const days = Number(req.body.days || 30);
-  const username = String(req.body.username || "Unassigned").trim();
+  const username = String(
+    req.body.username || "Unassigned"
+  ).trim();
 
-  if (!Number.isInteger(days) || days < 1 || days > 3650) {
+  if (
+    !Number.isInteger(days) ||
+    days < 1 ||
+    days > 3650
+  ) {
     return res.status(400).json({
       success: false,
       message: "Invalid expiry days"
@@ -84,7 +107,10 @@ app.post("/api/licenses", (req, res) => {
   });
 });
 
-/* GET LICENSES */
+/* =========================
+   GET ALL LICENSES
+   ========================= */
+
 app.get("/api/licenses", (req, res) => {
   if (!isAdmin(req)) {
     return res.status(401).json({
@@ -99,7 +125,10 @@ app.get("/api/licenses", (req, res) => {
   });
 });
 
-/* DELETE / REVOKE */
+/* =========================
+   DELETE LICENSE
+   ========================= */
+
 app.delete("/api/licenses/:key", (req, res) => {
   if (!isAdmin(req)) {
     return res.status(401).json({
@@ -125,9 +154,14 @@ app.delete("/api/licenses/:key", (req, res) => {
   });
 });
 
-/* LICENSE VERIFY */
+/* =========================
+   VERIFY LICENSE
+   ========================= */
+
 app.post("/api/license/verify", (req, res) => {
-  const key = String(req.body.key || "").trim();
+  const key = String(
+    req.body.key || ""
+  ).trim();
 
   if (!key) {
     return res.status(400).json({
@@ -155,7 +189,9 @@ app.post("/api/license/verify", (req, res) => {
     });
   }
 
-  if (new Date(license.expiresAt) <= new Date()) {
+  if (
+    new Date(license.expiresAt) <= new Date()
+  ) {
     return res.json({
       success: true,
       valid: false,
@@ -172,7 +208,10 @@ app.post("/api/license/verify", (req, res) => {
   });
 });
 
-/* SERVER STATUS */
+/* =========================
+   SERVER STATUS
+   ========================= */
+
 app.get("/api/status", (req, res) => {
   res.json({
     online: true,
@@ -181,15 +220,29 @@ app.get("/api/status", (req, res) => {
   });
 });
 
-/* FRONTEND */
+/* =========================
+   FRONTEND
+   ========================= */
+
 app.get("*", (req, res) => {
   res.sendFile(
-    path.join(__dirname, "public", "index.html")
+    path.join(
+      __dirname,
+      "public",
+      "index.html"
+    )
   );
 });
 
+/* =========================
+   START SERVER
+   ========================= */
+
 app.listen(PORT, () => {
-  console.log(`Saksham License Panel running on port ${PORT}`);
+  console.log(
+    `Saksham License Panel running on port ${PORT}`
+  );
+
   console.log(
     `ADMIN_TOKEN configured: ${Boolean(ADMIN_TOKEN)}`
   );
