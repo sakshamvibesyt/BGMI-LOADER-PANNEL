@@ -1,0 +1,12 @@
+{
+  "name": "bgmi-loader-panel",
+  "version": "1.0.0",
+  "description": "BGMI Loader Admin Panel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
