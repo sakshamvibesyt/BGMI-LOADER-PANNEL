@@ -1,510 +1,1090 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>License Control Panel</title>
+  <title>CYBER LICENSE PANEL</title>
 
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap');
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: Arial, sans-serif;
+    }
+
+    :root {
+      --bg: #05070a;
+      --card: rgba(12, 18, 23, 0.86);
+      --border: rgba(0, 255, 157, 0.16);
+      --green: #00ff9d;
+      --green2: #00c77b;
+      --text: #f2f7f5;
+      --muted: #7d8b87;
+      --danger: #ff4d67;
+      --warning: #ffc857;
     }
 
     body {
-      background: #080b10;
-      color: white;
       min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(0,255,157,.08), transparent 28%),
+        radial-gradient(circle at 85% 20%, rgba(0,180,255,.06), transparent 25%),
+        linear-gradient(135deg, #030506, #080d11 50%, #030506);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      overflow-x: hidden;
     }
 
-    .header {
-      background: #10151c;
-      border-bottom: 1px solid #242c35;
-      padding: 20px;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .12;
+      background-image:
+        linear-gradient(rgba(0,255,157,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,157,.08) 1px, transparent 1px);
+      background-size: 35px 35px;
+      mask-image: linear-gradient(to bottom, black, transparent);
     }
 
-    .header h1 {
-      font-size: 22px;
+    .scanline {
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: -10%;
+      height: 2px;
+      background: var(--green);
+      opacity: .12;
+      box-shadow: 0 0 25px var(--green);
+      animation: scan 7s linear infinite;
+      pointer-events: none;
+      z-index: 20;
     }
 
-    .header p {
-      color: #89939e;
-      margin-top: 6px;
-      font-size: 13px;
+    @keyframes scan {
+      from { top: -10%; }
+      to { top: 110%; }
     }
 
     .container {
-      max-width: 1100px;
+      width: min(1150px, calc(100% - 28px));
       margin: auto;
-      padding: 25px;
+      padding: 30px 0 60px;
+      position: relative;
+      z-index: 2;
     }
 
-    .login,
-    .panel {
-      background: #10151c;
-      border: 1px solid #242c35;
-      border-radius: 14px;
-      padding: 22px;
-      margin-bottom: 20px;
+    /* LOGIN */
+
+    #loginScreen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
 
-    input {
-      width: 100%;
-      padding: 13px;
-      background: #0a0e13;
-      color: white;
-      border: 1px solid #303944;
-      border-radius: 8px;
-      outline: none;
-      margin: 8px 0 12px;
+    .login-card {
+      width: min(430px, 100%);
+      padding: 34px;
+      background: rgba(7, 12, 15, .9);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow:
+        0 0 60px rgba(0,255,157,.07),
+        inset 0 0 30px rgba(0,255,157,.02);
+      backdrop-filter: blur(18px);
+      animation: appear .6s ease;
     }
 
-    button {
-      border: 0;
-      padding: 12px 16px;
-      border-radius: 8px;
-      background: #202934;
-      color: white;
-      cursor: pointer;
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    button:hover {
-      background: #2b3744;
+    .lock-icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 20px;
+      color: var(--green);
+      background: rgba(0,255,157,.07);
+      border: 1px solid rgba(0,255,157,.2);
+      font-size: 32px;
+      box-shadow: 0 0 35px rgba(0,255,157,.12);
     }
 
-    .generate {
-      background: #176b43;
+    .login-title {
+      text-align: center;
+      font-family: Orbitron, sans-serif;
+      font-size: 24px;
+      letter-spacing: 2px;
     }
 
-    .delete {
-      background: #722f35;
-      padding: 8px 12px;
+    .login-sub {
+      text-align: center;
+      color: var(--muted);
+      margin: 10px 0 28px;
+      font-size: 13px;
     }
+
+    /* HEADER */
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: rgba(8, 13, 17, .76);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 50px rgba(0,0,0,.25);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      background: rgba(0,255,157,.08);
+      border: 1px solid rgba(0,255,157,.25);
+      box-shadow: 0 0 25px rgba(0,255,157,.08);
+    }
+
+    .brand h1 {
+      font-family: Orbitron, sans-serif;
+      font-size: clamp(17px, 3vw, 25px);
+      letter-spacing: 1px;
+    }
+
+    .brand p {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .online {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 30px;
+      border: 1px solid rgba(0,255,157,.2);
+      background: rgba(0,255,157,.05);
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      50% { opacity: .35; transform: scale(.75); }
+    }
+
+    /* STATS */
 
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin-bottom: 20px;
+      gap: 16px;
+      margin-bottom: 18px;
     }
 
     .stat {
-      background: #10151c;
-      border: 1px solid #242c35;
-      border-radius: 12px;
-      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      padding: 23px;
+      min-height: 135px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 19px;
+      transition: .3s;
     }
 
-    .stat span {
-      color: #89939e;
+    .stat:hover {
+      transform: translateY(-3px);
+      border-color: rgba(0,255,157,.35);
+      box-shadow: 0 12px 40px rgba(0,255,157,.06);
+    }
+
+    .stat::after {
+      content: "";
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      right: -50px;
+      bottom: -50px;
+      background: var(--green);
+      filter: blur(65px);
+      opacity: .06;
+    }
+
+    .stat-label {
+      color: var(--muted);
       font-size: 13px;
+      font-weight: 600;
     }
 
-    .stat h2 {
-      margin-top: 8px;
+    .stat-value {
+      margin-top: 13px;
+      font-family: Orbitron, sans-serif;
+      font-size: 30px;
     }
 
-    .key-row {
+    /* CARDS */
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 25px;
+      margin-top: 18px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 15px 45px rgba(0,0,0,.18);
+    }
+
+    .card-title {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      gap: 11px;
+      font-family: Orbitron, sans-serif;
+      font-size: 18px;
+      margin-bottom: 22px;
+    }
+
+    .card-title span {
+      color: var(--green);
+    }
+
+    /* INPUT */
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px 16px;
+      background: #05090c;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 13px;
+      outline: none;
+      font-size: 14px;
+      transition: .25s;
+    }
+
+    input:focus {
+      border-color: rgba(0,255,157,.55);
+      box-shadow: 0 0 0 3px rgba(0,255,157,.06);
+    }
+
+    .generate-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    /* BUTTON */
+
+    button {
+      border: 0;
+      cursor: pointer;
+      font-family: Inter, sans-serif;
+      font-weight: 700;
+      transition: .25s;
+    }
+
+    .btn {
+      padding: 15px 20px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #00c77b, #00ff9d);
+      color: #03120c;
+      box-shadow: 0 0 22px rgba(0,255,157,.14);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(0,255,157,.28);
+    }
+
+    .btn:active {
+      transform: scale(.97);
+    }
+
+    .login-btn {
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .logout {
+      background: rgba(255,77,103,.08);
+      border: 1px solid rgba(255,77,103,.2);
+      color: #ff7184;
+      padding: 10px 14px;
+      border-radius: 11px;
+    }
+
+    .logout:hover {
+      background: rgba(255,77,103,.14);
+    }
+
+    /* RESULT */
+
+    #result {
+      margin-top: 18px;
+      display: none;
+      padding: 17px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,255,157,.2);
+      background: rgba(0,255,157,.04);
+    }
+
+    .result-label {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 7px;
+    }
+
+    .generated-key {
+      color: var(--green);
+      font-family: monospace;
+      font-size: 15px;
+      word-break: break-all;
+      text-shadow: 0 0 10px rgba(0,255,157,.25);
+    }
+
+    /* LICENSE LIST */
+
+    .license-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .license {
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 15px;
-      padding: 15px 0;
-      border-bottom: 1px solid #242c35;
+      align-items: center;
+      padding: 17px;
+      border-radius: 15px;
+      background: rgba(3,7,9,.65);
+      border: 1px solid rgba(255,255,255,.06);
+      transition: .25s;
+    }
+
+    .license:hover {
+      border-color: rgba(0,255,157,.22);
+      transform: translateX(3px);
     }
 
     .key {
+      color: var(--green);
       font-family: monospace;
-      font-size: 14px;
+      font-size: 13px;
       word-break: break-all;
     }
 
     .expiry {
-      color: #89939e;
-      font-size: 12px;
-      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 7px;
     }
 
-    .hidden {
-      display: none;
+    .delete-btn {
+      padding: 10px 13px;
+      border-radius: 10px;
+      color: #ff7184;
+      background: rgba(255,77,103,.07);
+      border: 1px solid rgba(255,77,103,.16);
     }
 
-    .message {
-      margin-top: 12px;
-      color: #b7c0ca;
+    .delete-btn:hover {
+      background: rgba(255,77,103,.15);
+      transform: translateY(-1px);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 35px 10px;
+      color: var(--muted);
       font-size: 13px;
+    }
+
+    /* TOAST */
+
+    #toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      min-width: 230px;
+      max-width: calc(100% - 40px);
+      padding: 14px 17px;
+      border-radius: 13px;
+      background: #0b1215;
+      border: 1px solid rgba(0,255,157,.2);
+      box-shadow: 0 15px 40px rgba(0,0,0,.4);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: .3s;
+      font-size: 13px;
+    }
+
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    #toast.error {
+      border-color: rgba(255,77,103,.25);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #46534f;
+      font-size: 11px;
+      letter-spacing: .5px;
     }
 
     @media (max-width: 700px) {
 
       .container {
-        padding: 15px;
+        width: min(100% - 18px, 1150px);
+        padding-top: 12px;
+      }
+
+      header {
+        padding: 17px;
+        border-radius: 18px;
+      }
+
+      .brand-logo {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+      }
+
+      .online {
+        padding: 8px 10px;
       }
 
       .stats {
         grid-template-columns: 1fr;
       }
 
-      .key-row {
-        align-items: flex-start;
-        flex-direction: column;
+      .stat {
+        min-height: 115px;
       }
 
+      .generate-row {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .card {
+        padding: 19px;
+        border-radius: 18px;
+      }
+
+      .license {
+        grid-template-columns: 1fr;
+      }
+
+      .delete-btn {
+        width: 100%;
+      }
+
+      .logout {
+        font-size: 11px;
+      }
     }
-
   </style>
-
 </head>
 
 <body>
 
-  <div class="header">
+<div class="scanline"></div>
 
-    <h1>🎮 License Control Panel</h1>
+<!-- LOGIN -->
+<section id="loginScreen">
 
-    <p>Admin License Management System</p>
+  <div class="login-card">
+
+    <div class="lock-icon">🔐</div>
+
+    <h1 class="login-title">ACCESS CONTROL</h1>
+
+    <p class="login-sub">
+      Authorized administrator access only
+    </p>
+
+    <label>ADMIN TOKEN</label>
+
+    <input
+      type="password"
+      id="adminToken"
+      placeholder="Enter admin token..."
+      autocomplete="off"
+    >
+
+    <button class="btn login-btn" onclick="login()">
+      🔓 AUTHENTICATE
+    </button>
 
   </div>
 
+</section>
+
+
+<!-- DASHBOARD -->
+<main id="dashboard" style="display:none;">
 
   <div class="container">
 
+    <header>
 
-    <!-- LOGIN -->
+      <div class="brand">
 
-    <div class="login" id="loginBox">
+        <div class="brand-logo">🎮</div>
 
-      <h2>🔐 Admin Login</h2>
-
-      <input
-        type="password"
-        id="adminToken"
-        placeholder="Enter admin token"
-      >
-
-      <button onclick="login()">
-        Login
-      </button>
-
-      <div class="message" id="loginMessage"></div>
-
-    </div>
-
-
-    <!-- PANEL -->
-
-    <div id="mainPanel" class="hidden">
-
-
-      <div class="stats">
-
-        <div class="stat">
-
-          <span>Total Keys</span>
-
-          <h2 id="totalKeys">0</h2>
-
-        </div>
-
-
-        <div class="stat">
-
-          <span>Active Keys</span>
-
-          <h2 id="activeKeys">0</h2>
-
-        </div>
-
-
-        <div class="stat">
-
-          <span>Server</span>
-
-          <h2>ONLINE</h2>
-
+        <div>
+          <h1>CYBER LICENSE PANEL</h1>
+          <p>Secure License Management System</p>
         </div>
 
       </div>
 
+      <div style="display:flex;align-items:center;gap:10px;">
 
-      <!-- GENERATE -->
+        <div class="online">
+          <span class="dot"></span>
+          SYSTEM ONLINE
+        </div>
 
-      <div class="panel">
-
-        <h2>🔑 Generate License Key</h2>
-
-        <input
-          type="number"
-          id="days"
-          value="30"
-          min="1"
-          max="3650"
-          placeholder="Expiry days"
-        >
-
-        <button
-          class="generate"
-          onclick="generateKey()"
-        >
-          ➕ Generate Key
+        <button class="logout" onclick="logout()">
+          Logout
         </button>
 
-        <div class="message" id="generateMessage"></div>
-
       </div>
 
+    </header>
 
-      <!-- LICENSE LIST -->
 
-      <div class="panel">
+    <!-- STATS -->
 
-        <h2>📋 License Keys</h2>
+    <section class="stats">
 
-        <div id="licenseList">
-          Loading...
+      <div class="stat">
+        <div class="stat-label">TOTAL LICENSES</div>
+        <div class="stat-value" id="totalKeys">0</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-label">ACTIVE LICENSES</div>
+        <div class="stat-value" id="activeKeys">0</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-label">SERVER STATUS</div>
+        <div class="stat-value" style="color:var(--green);">
+          ONLINE
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- GENERATE -->
+
+    <section class="card">
+
+      <div class="card-title">
+        <span>⚡</span>
+        GENERATE LICENSE
+      </div>
+
+      <div class="generate-row">
+
+        <div>
+
+          <label>LICENSE VALIDITY</label>
+
+          <input
+            type="number"
+            id="days"
+            value="30"
+            min="1"
+            max="3650"
+            placeholder="Days"
+          >
+
         </div>
 
+        <button class="btn" onclick="generateKey()">
+          ⚡ GENERATE KEY
+        </button>
+
       </div>
 
+      <div id="result">
 
-    </div>
+        <div class="result-label">
+          NEW LICENSE GENERATED
+        </div>
+
+        <div class="generated-key" id="generatedKey"></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- LICENSE LIST -->
+
+    <section class="card">
+
+      <div class="card-title">
+        <span>🔑</span>
+        LICENSE DATABASE
+      </div>
+
+      <div id="licenseList" class="license-list">
+        <div class="empty">
+          No license keys found.
+        </div>
+      </div>
+
+    </section>
+
+
+    <footer>
+      CYBER LICENSE CONTROL • SECURE ADMIN PANEL
+    </footer>
 
   </div>
+
+</main>
+
+
+<div id="toast"></div>
 
 
 <script>
 
-let token = localStorage.getItem("adminToken") || "";
+  let token = localStorage.getItem("adminToken") || "";
+
+  const loginScreen = document.getElementById("loginScreen");
+  const dashboard = document.getElementById("dashboard");
+  const tokenInput = document.getElementById("adminToken");
 
 
-function login() {
+  function showToast(message, error = false) {
 
-  const input = document.getElementById("adminToken").value.trim();
+    const toast = document.getElementById("toast");
 
-  if (!input) {
+    toast.textContent = message;
 
-    document.getElementById("loginMessage").textContent =
-      "Please enter admin token.";
+    toast.className = "show" + (error ? " error" : "");
 
-    return;
+    setTimeout(() => {
+      toast.className = "";
+    }, 3000);
 
   }
 
-  token = input;
 
-  localStorage.setItem("adminToken", token);
+  function showDashboard() {
 
-  loadPanel();
+    loginScreen.style.display = "none";
+    dashboard.style.display = "block";
 
-}
+    loadLicenses();
+
+  }
 
 
-async function loadPanel() {
+  async function login() {
 
-  try {
+    const value = tokenInput.value.trim();
 
-    const response = await fetch("/api/licenses", {
+    if (!value) {
 
-      headers: {
-        "x-admin-token": token
-      }
-
-    });
-
-    if (response.status === 401) {
-
-      localStorage.removeItem("adminToken");
-      token = "";
-
-      document.getElementById("loginMessage").textContent =
-        "Invalid admin token.";
-
+      showToast("Enter admin token first.", true);
       return;
 
     }
 
-    document.getElementById("loginBox").classList.add("hidden");
+    try {
 
-    document.getElementById("mainPanel").classList.remove("hidden");
+      const response = await fetch("/api/licenses", {
 
-    loadLicenses();
+        headers: {
+          "x-admin-token": value
+        }
 
-  } catch (error) {
+      });
 
-    document.getElementById("loginMessage").textContent =
-      "Server connection failed.";
+      if (!response.ok) {
 
-  }
+        showToast("Invalid admin token.", true);
+        return;
 
-}
+      }
 
+      token = value;
 
-async function generateKey() {
+      localStorage.setItem("adminToken", token);
 
-  const days = Number(
-    document.getElementById("days").value
-  );
+      showDashboard();
 
-  const response = await fetch("/api/licenses", {
+      showToast("Authentication successful.");
 
-    method: "POST",
+    } catch (error) {
 
-    headers: {
-      "Content-Type": "application/json",
-      "x-admin-token": token
-    },
+      showToast("Server connection failed.", true);
 
-    body: JSON.stringify({
-      days: days
-    })
-
-  });
-
-  const data = await response.json();
-
-  if (!data.success) {
-
-    alert(data.message);
-
-    return;
+    }
 
   }
 
-  document.getElementById("generateMessage").textContent =
-    "Generated: " + data.license.key;
 
-  loadLicenses();
+  function logout() {
 
-}
+    localStorage.removeItem("adminToken");
+
+    token = "";
+
+    dashboard.style.display = "none";
+    loginScreen.style.display = "flex";
+
+    tokenInput.value = "";
+
+  }
 
 
-async function loadLicenses() {
+  async function generateKey() {
 
-  const response = await fetch("/api/licenses", {
+    const days = Number(
+      document.getElementById("days").value
+    );
 
-    headers: {
-      "x-admin-token": token
+    if (!Number.isInteger(days) || days < 1) {
+
+      showToast("Enter valid expiry days.", true);
+      return;
+
+    }
+
+    try {
+
+      const response = await fetch("/api/licenses", {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+          "x-admin-token": token
+        },
+
+        body: JSON.stringify({
+          days: days
+        })
+
+      });
+
+
+      const data = await response.json();
+
+
+      if (!response.ok) {
+
+        if (response.status === 401) {
+          logout();
+          showToast("Session expired.", true);
+          return;
+        }
+
+        showToast(data.message || "Failed.", true);
+        return;
+
+      }
+
+
+      document.getElementById("result").style.display = "block";
+
+      document.getElementById("generatedKey").textContent =
+        data.license.key;
+
+
+      await loadLicenses();
+
+      showToast("License key generated successfully.");
+
+    } catch (error) {
+
+      showToast("Unable to connect to server.", true);
+
+    }
+
+  }
+
+
+  async function loadLicenses() {
+
+    try {
+
+      const response = await fetch("/api/licenses", {
+
+        headers: {
+          "x-admin-token": token
+        }
+
+      });
+
+
+      if (response.status === 401) {
+
+        logout();
+        return;
+
+      }
+
+
+      const data = await response.json();
+
+      const licenses = data.licenses || [];
+
+      document.getElementById("totalKeys").textContent =
+        licenses.length;
+
+
+      const active = licenses.filter(license => {
+
+        return !license.revoked &&
+          new Date(license.expiresAt) > new Date();
+
+      });
+
+
+      document.getElementById("activeKeys").textContent =
+        active.length;
+
+
+      const list = document.getElementById("licenseList");
+
+      if (!licenses.length) {
+
+        list.innerHTML = `
+          <div class="empty">
+            🔐 No license keys available.
+          </div>
+        `;
+
+        return;
+
+      }
+
+
+      list.innerHTML = licenses.map(license => {
+
+        const expired =
+          new Date(license.expiresAt) <= new Date();
+
+        const status =
+          license.revoked
+            ? "REVOKED"
+            : expired
+              ? "EXPIRED"
+              : "ACTIVE";
+
+
+        return `
+
+          <div class="license">
+
+            <div>
+
+              <div class="key">
+                ${escapeHtml(license.key)}
+              </div>
+
+              <div class="expiry">
+                STATUS: ${status}
+                • EXPIRES:
+                ${formatDate(license.expiresAt)}
+              </div>
+
+            </div>
+
+            <button
+              class="delete-btn"
+              onclick="deleteLicense('${encodeURIComponent(license.key)}')"
+            >
+              🗑 REVOKE
+            </button>
+
+          </div>
+
+        `;
+
+      }).join("");
+
+
+    } catch (error) {
+
+      showToast("Could not load licenses.", true);
+
+    }
+
+  }
+
+
+  async function deleteLicense(encodedKey) {
+
+    const key = decodeURIComponent(encodedKey);
+
+    const confirmDelete = confirm(
+      "Revoke this license key?"
+    );
+
+    if (!confirmDelete) return;
+
+
+    try {
+
+      const response = await fetch(
+        "/api/licenses/" + encodeURIComponent(key),
+        {
+          method: "DELETE",
+          headers: {
+            "x-admin-token": token
+          }
+        }
+      );
+
+
+      const data = await response.json();
+
+
+      if (response.status === 401) {
+
+        logout();
+        return;
+
+      }
+
+
+      if (!response.ok) {
+
+        showToast(
+          data.message || "Failed to revoke license.",
+          true
+        );
+
+        return;
+
+      }
+
+
+      await loadLicenses();
+
+      showToast("License revoked successfully.");
+
+    } catch (error) {
+
+      showToast("Server connection failed.", true);
+
+    }
+
+  }
+
+
+  function formatDate(date) {
+
+    return new Date(date).toLocaleString(
+      "en-IN",
+      {
+        dateStyle: "medium",
+        timeStyle: "short"
+      }
+    );
+
+  }
+
+
+  function escapeHtml(value) {
+
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+
+  }
+
+
+  tokenInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+      login();
     }
 
   });
 
-  const data = await response.json();
 
-  const list = document.getElementById("licenseList");
+  // Auto-login if saved token is valid
+  if (token) {
 
-  document.getElementById("totalKeys").textContent =
-    data.licenses.length;
+    fetch("/api/licenses", {
 
-  const active = data.licenses.filter(license => {
-
-    return !license.revoked &&
-      new Date(license.expiresAt) > new Date();
-
-  });
-
-  document.getElementById("activeKeys").textContent =
-    active.length;
-
-
-  if (data.licenses.length === 0) {
-
-    list.innerHTML =
-      "<p style='color:#89939e'>No license keys.</p>";
-
-    return;
-
-  }
-
-
-  list.innerHTML = data.licenses.map(license => {
-
-    return `
-
-      <div class="key-row">
-
-        <div>
-
-          <div class="key">
-            ${escapeHtml(license.key)}
-          </div>
-
-          <div class="expiry">
-            Expires:
-            ${new Date(license.expiresAt).toLocaleString()}
-          </div>
-
-        </div>
-
-        <button
-          class="delete"
-          onclick="deleteKey('${encodeURIComponent(license.key)}')"
-        >
-          🗑️ Delete
-        </button>
-
-      </div>
-
-    `;
-
-  }).join("");
-
-}
-
-
-async function deleteKey(encodedKey) {
-
-  const key = decodeURIComponent(encodedKey);
-
-  if (!confirm("Delete this license key?")) {
-    return;
-  }
-
-  const response = await fetch(
-    "/api/licenses/" + encodeURIComponent(key),
-    {
-      method: "DELETE",
       headers: {
         "x-admin-token": token
       }
-    }
-  );
 
-  const data = await response.json();
+    })
+    .then(response => {
 
-  if (!data.success) {
-
-    alert(data.message);
-
-    return;
-
-  }
-
-  loadLicenses();
-
-}
-
-
-function escapeHtml(text) {
-
-  const div = document.createElement("div");
-
-  div.textContent = text;
-
-  return div.innerHTML;
-
-}
-
-
-if (token) {
-  loadPanel();
-}
-
-</script>
-
-</body>
-</html>
+      if (response.ok
