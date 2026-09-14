@@ -1,1073 +1,1548 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+<meta charset="UTF-8">
 
-  <title>SAKSHAM // LICENSE PANEL</title>
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
 
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap"
-    rel="stylesheet"
-  >
+<title>SAKSHAM // LICENSE PANEL</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap"
+rel="stylesheet">
 
-    :root {
-      --bg: #050807;
-      --panel: rgba(8, 15, 12, 0.88);
-      --border: rgba(0, 255, 128, 0.20);
-      --green: #00ff88;
-      --green2: #00c96b;
-      --text: #eafff3;
-      --muted: #7b9286;
-      --danger: #ff3d5a;
-    }
+<style>
 
-    body {
-      min-height: 100vh;
-      background:
-        radial-gradient(
-          circle at 50% 0%,
-          rgba(0, 255, 136, 0.10),
-          transparent 35%
-        ),
-        #050807;
-      color: var(--text);
-      font-family: Inter, sans-serif;
-      overflow-x: hidden;
-    }
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(
-          rgba(0, 255, 136, 0.035) 1px,
-          transparent 1px
-        ),
-        linear-gradient(
-          90deg,
-          rgba(0, 255, 136, 0.035) 1px,
-          transparent 1px
-        );
-      background-size: 35px 35px;
-    }
+:root{
+--bg:#040806;
+--panel:rgba(8,15,12,.88);
+--panel2:rgba(10,20,15,.75);
+--border:rgba(0,255,136,.18);
+--green:#00ff88;
+--green2:#00d66f;
+--text:#eafff3;
+--muted:#789184;
+--red:#ff4661;
+}
 
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 3px,
-        rgba(255,255,255,0.012) 4px
-      );
-    }
+body{
+min-height:100vh;
+background:
+radial-gradient(circle at 50% 0%,
+rgba(0,255,136,.10),
+transparent 35%),
+#040806;
+color:var(--text);
+font-family:Inter,sans-serif;
+}
 
-    .hidden {
-      display: none !important;
-    }
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+background-image:
+linear-gradient(rgba(0,255,136,.035) 1px,transparent 1px),
+linear-gradient(90deg,rgba(0,255,136,.035) 1px,transparent 1px);
+background-size:35px 35px;
+}
 
-    /* LOGIN */
+.hidden{
+display:none!important;
+}
 
-    #loginScreen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
+/* LOGIN */
 
-    .login-card {
-      width: 100%;
-      max-width: 430px;
-      padding: 38px 30px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      box-shadow:
-        0 0 50px rgba(0,255,136,0.08),
-        inset 0 0 40px rgba(0,255,136,0.025);
-      backdrop-filter: blur(18px);
-      position: relative;
-      overflow: hidden;
-    }
+#loginScreen{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
 
-    .login-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 1px;
-      background: var(--green);
-      box-shadow: 0 0 15px var(--green);
-      animation: scan 3s linear infinite;
-    }
+.login-card{
+width:100%;
+max-width:430px;
+padding:38px 30px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:22px;
+box-shadow:
+0 0 50px rgba(0,255,136,.08),
+inset 0 0 40px rgba(0,255,136,.025);
+backdrop-filter:blur(18px);
+position:relative;
+overflow:hidden;
+}
 
-    @keyframes scan {
-      to {
-        left: 100%;
-      }
-    }
+.logo{
+text-align:center;
+font-family:Orbitron,sans-serif;
+font-size:30px;
+font-weight:900;
+color:var(--green);
+letter-spacing:3px;
+text-shadow:0 0 18px rgba(0,255,136,.45);
+}
 
-    .logo {
-      text-align: center;
-      font-family: Orbitron, sans-serif;
-      font-size: 30px;
-      font-weight: 900;
-      color: var(--green);
-      text-shadow: 0 0 18px rgba(0,255,136,0.45);
-      letter-spacing: 3px;
-    }
+.subtitle{
+text-align:center;
+color:var(--muted);
+margin-top:9px;
+font-size:11px;
+letter-spacing:2px;
+}
 
-    .subtitle {
-      text-align: center;
-      color: var(--muted);
-      margin-top: 9px;
-      font-size: 12px;
-      letter-spacing: 2px;
-    }
+.login-form{
+margin-top:30px;
+}
 
-    .login-form {
-      margin-top: 30px;
-    }
+label{
+display:block;
+margin-bottom:8px;
+font-size:11px;
+color:#9bb3a6;
+letter-spacing:1px;
+}
 
-    label {
-      display: block;
-      margin-bottom: 9px;
-      font-size: 12px;
-      color: #9db5a8;
-      letter-spacing: 1px;
-    }
+input,select{
+width:100%;
+border:1px solid rgba(0,255,136,.18);
+background:rgba(0,0,0,.35);
+color:white;
+border-radius:11px;
+padding:13px;
+outline:none;
+font-size:14px;
+}
 
-    input,
-    select {
-      width: 100%;
-      border: 1px solid rgba(0,255,136,0.18);
-      background: rgba(0,0,0,0.35);
-      color: white;
-      border-radius: 12px;
-      padding: 14px;
-      outline: none;
-      font-size: 14px;
-    }
+input:focus,select:focus{
+border-color:var(--green);
+box-shadow:0 0 15px rgba(0,255,136,.08);
+}
 
-    input:focus,
-    select:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 15px rgba(0,255,136,0.08);
-    }
+.btn{
+border:1px solid rgba(0,255,136,.45);
+background:rgba(0,255,136,.07);
+color:var(--green);
+border-radius:11px;
+padding:13px 16px;
+font-weight:800;
+cursor:pointer;
+transition:.2s;
+letter-spacing:.7px;
+}
 
-    .btn {
-      width: 100%;
-      margin-top: 18px;
-      border: 1px solid rgba(0,255,136,0.5);
-      background: rgba(0,255,136,0.08);
-      color: var(--green);
-      border-radius: 12px;
-      padding: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: 0.2s;
-      letter-spacing: 1px;
-    }
+.btn:hover{
+background:rgba(0,255,136,.14);
+box-shadow:0 0 22px rgba(0,255,136,.12);
+transform:translateY(-1px);
+}
 
-    .btn:hover {
-      background: rgba(0,255,136,0.16);
-      box-shadow: 0 0 22px rgba(0,255,136,0.13);
-      transform: translateY(-1px);
-    }
+.btn:disabled{
+opacity:.6;
+cursor:wait;
+}
 
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: wait;
-      transform: none;
-    }
+.login-btn{
+width:100%;
+margin-top:18px;
+}
 
-    .error {
-      min-height: 20px;
-      margin-top: 12px;
-      color: var(--danger);
-      text-align: center;
-      font-size: 13px;
-    }
+.error{
+min-height:20px;
+margin-top:12px;
+color:var(--red);
+text-align:center;
+font-size:12px;
+}
 
-    /* DASHBOARD */
+/* DASHBOARD */
 
-    #dashboard {
-      min-height: 100vh;
-      padding: 22px;
-    }
+#dashboard{
+min-height:100vh;
+padding:18px;
+}
 
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: auto;
-    }
+.container{
+width:100%;
+max-width:1200px;
+margin:auto;
+}
 
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 25px;
-      padding: 18px 20px;
-      border: 1px solid var(--border);
-      background: rgba(5,10,8,0.75);
-      border-radius: 16px;
-      backdrop-filter: blur(15px);
-    }
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+padding:18px 20px;
+margin-bottom:20px;
+border:1px solid var(--border);
+background:var(--panel);
+border-radius:16px;
+backdrop-filter:blur(15px);
+}
 
-    .brand {
-      font-family: Orbitron, sans-serif;
-      font-weight: 800;
-      color: var(--green);
-      letter-spacing: 2px;
-    }
+.brand{
+font-family:Orbitron,sans-serif;
+font-weight:800;
+color:var(--green);
+letter-spacing:2px;
+}
 
-    .online {
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 700;
-    }
+.header-right{
+display:flex;
+align-items:center;
+gap:12px;
+}
 
-    .online::before {
-      content: "";
-      display: inline-block;
-      width: 7px;
-      height: 7px;
-      background: var(--green);
-      border-radius: 50%;
-      margin-right: 7px;
-      box-shadow: 0 0 10px var(--green);
-    }
+.online{
+font-size:11px;
+font-weight:700;
+color:var(--green);
+}
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin-bottom: 20px;
-    }
+.online:before{
+content:"";
+display:inline-block;
+width:7px;
+height:7px;
+border-radius:50%;
+background:var(--green);
+box-shadow:0 0 10px var(--green);
+margin-right:6px;
+}
 
-    .stat {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      padding: 22px;
-      border-radius: 16px;
-    }
+.small-btn{
+padding:9px 12px;
+font-size:11px;
+}
 
-    .stat-title {
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
+/* STATS */
 
-    .stat-value {
-      font-family: Orbitron, sans-serif;
-      font-size: 28px;
-      margin-top: 8px;
-      color: var(--green);
-    }
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:13px;
+margin-bottom:18px;
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns: 350px 1fr;
-      gap: 20px;
-    }
+.stat{
+padding:19px;
+border:1px solid var(--border);
+background:var(--panel);
+border-radius:15px;
+}
 
-    .card {
-      border: 1px solid var(--border);
-      background: var(--panel);
-      border-radius: 18px;
-      padding: 22px;
-      backdrop-filter: blur(15px);
-    }
+.stat-title{
+font-size:10px;
+color:var(--muted);
+letter-spacing:1px;
+}
 
-    .card-title {
-      font-family: Orbitron, sans-serif;
-      font-size: 15px;
-      color: var(--green);
-      margin-bottom: 18px;
-      letter-spacing: 1px;
-    }
+.stat-value{
+font-family:Orbitron,sans-serif;
+font-size:25px;
+color:var(--green);
+margin-top:7px;
+}
 
-    .generate-btn {
-      margin-top: 14px;
-    }
+/* MAIN GRID */
 
-    .license-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 520px;
-      overflow-y: auto;
-    }
+.main-grid{
+display:grid;
+grid-template-columns:330px 1fr;
+gap:18px;
+}
 
-    .license {
-      border: 1px solid rgba(0,255,136,0.12);
-      background: rgba(0,0,0,0.25);
-      padding: 15px;
-      border-radius: 13px;
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      align-items: center;
-    }
+.card{
+border:1px solid var(--border);
+background:var(--panel);
+border-radius:17px;
+padding:20px;
+backdrop-filter:blur(15px);
+}
 
-    .license-key {
-      font-family: monospace;
-      color: white;
-      font-size: 13px;
-      word-break: break-all;
-    }
+.card-title{
+font-family:Orbitron,sans-serif;
+font-size:14px;
+color:var(--green);
+letter-spacing:1px;
+margin-bottom:18px;
+}
 
-    .license-info {
-      margin-top: 6px;
-      color: var(--muted);
-      font-size: 11px;
-    }
+/* QUICK BUTTONS */
 
-    .revoke {
-      border: 1px solid rgba(255,61,90,0.4);
-      background: rgba(255,61,90,0.08);
-      color: #ff6b80;
-      padding: 8px 11px;
-      border-radius: 9px;
-      cursor: pointer;
-      font-size: 11px;
-      white-space: nowrap;
-    }
+.quick{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:8px;
+margin-top:12px;
+}
 
-    .revoke:hover {
-      background: rgba(255,61,90,0.16);
-    }
+.quick button{
+padding:10px 5px;
+border:1px solid rgba(0,255,136,.15);
+background:rgba(0,255,136,.04);
+color:#a9c8b9;
+border-radius:9px;
+cursor:pointer;
+font-size:11px;
+}
 
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      padding: 35px 10px;
-      font-size: 13px;
-    }
+.quick button:hover{
+border-color:var(--green);
+color:var(--green);
+}
 
-    .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      padding: 14px 18px;
-      border-radius: 12px;
-      background: #07100b;
-      border: 1px solid var(--green);
-      color: var(--green);
-      box-shadow: 0 0 25px rgba(0,255,136,0.12);
-      transform: translateY(100px);
-      opacity: 0;
-      transition: 0.3s;
-      z-index: 99;
-    }
+/* SEARCH */
 
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
+.search-row{
+display:flex;
+gap:9px;
+margin-bottom:14px;
+}
 
-    .spinner {
-      display: inline-block;
-      width: 14px;
-      height: 14px;
-      border: 2px solid rgba(0,255,136,0.25);
-      border-top-color: var(--green);
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      vertical-align: -2px;
-      margin-right: 7px;
-    }
+.search-row input{
+flex:1;
+}
 
-    @keyframes spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
+.refresh{
+white-space:nowrap;
+}
 
-    @media (max-width: 800px) {
-      .stats {
-        grid-template-columns: 1fr;
-      }
+/* LICENSE */
 
-      .grid {
-        grid-template-columns: 1fr;
-      }
+.license-list{
+display:flex;
+flex-direction:column;
+gap:9px;
+max-height:540px;
+overflow:auto;
+}
 
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
+.license{
+padding:15px;
+border:1px solid rgba(0,255,136,.11);
+background:rgba(0,0,0,.25);
+border-radius:12px;
+}
 
-    @media (max-width: 500px) {
-      #dashboard {
-        padding: 12px;
-      }
+.license-top{
+display:flex;
+justify-content:space-between;
+gap:10px;
+align-items:flex-start;
+}
 
-      .login-card {
-        padding: 30px 20px;
-      }
+.license-key{
+font-family:monospace;
+font-size:13px;
+color:white;
+word-break:break-all;
+}
 
-      .license {
-        align-items: flex-start;
-        flex-direction: column;
-      }
+.username{
+margin-top:5px;
+font-size:11px;
+color:#91aa9d;
+}
 
-      .revoke {
-        width: 100%;
-      }
-    }
-  </style>
+.license-info{
+margin-top:8px;
+font-size:10px;
+color:var(--muted);
+line-height:1.6;
+}
+
+.status{
+display:inline-block;
+font-size:9px;
+font-weight:800;
+padding:4px 7px;
+border-radius:6px;
+background:rgba(0,255,136,.08);
+color:var(--green);
+}
+
+.status.bad{
+background:rgba(255,70,97,.08);
+color:var(--red);
+}
+
+.actions{
+display:flex;
+gap:7px;
+margin-top:11px;
+}
+
+.action{
+flex:1;
+padding:8px;
+border-radius:8px;
+font-size:10px;
+cursor:pointer;
+}
+
+.copy{
+border:1px solid rgba(0,255,136,.22);
+background:rgba(0,255,136,.05);
+color:var(--green);
+}
+
+.revoke{
+border:1px solid rgba(255,70,97,.25);
+background:rgba(255,70,97,.06);
+color:#ff7185;
+}
+
+.empty{
+text-align:center;
+padding:35px 10px;
+font-size:12px;
+color:var(--muted);
+}
+
+/* FOOTER */
+
+footer{
+margin-top:20px;
+padding:20px;
+border:1px solid var(--border);
+background:var(--panel);
+border-radius:16px;
+text-align:center;
+}
+
+.footer-title{
+font-family:Orbitron,sans-serif;
+font-size:12px;
+color:var(--muted);
+letter-spacing:2px;
+margin-bottom:13px;
+}
+
+.footer-buttons{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.footer-btn{
+padding:10px 15px;
+border:1px solid rgba(0,255,136,.2);
+background:rgba(0,255,136,.04);
+color:#b4cfc1;
+border-radius:9px;
+text-decoration:none;
+font-size:11px;
+font-weight:700;
+transition:.2s;
+}
+
+.footer-btn:hover{
+color:var(--green);
+border-color:var(--green);
+transform:translateY(-1px);
+}
+
+/* MODAL */
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.72);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+z-index:50;
+backdrop-filter:blur(6px);
+}
+
+.modal-box{
+width:100%;
+max-width:390px;
+padding:25px;
+border-radius:17px;
+border:1px solid var(--border);
+background:#07100b;
+box-shadow:0 0 45px rgba(0,255,136,.10);
+}
+
+.modal-title{
+font-family:Orbitron,sans-serif;
+color:var(--green);
+font-size:15px;
+margin-bottom:16px;
+}
+
+.contact-link{
+display:block;
+text-decoration:none;
+color:#c9e3d6;
+border:1px solid rgba(0,255,136,.14);
+padding:13px;
+border-radius:10px;
+margin-top:9px;
+background:rgba(0,255,136,.035);
+font-size:12px;
+}
+
+.contact-link:hover{
+border-color:var(--green);
+color:var(--green);
+}
+
+.close{
+width:100%;
+margin-top:15px;
+}
+
+/* TOAST */
+
+.toast{
+position:fixed;
+right:18px;
+bottom:18px;
+padding:13px 17px;
+border-radius:10px;
+background:#07100b;
+border:1px solid var(--green);
+color:var(--green);
+box-shadow:0 0 25px rgba(0,255,136,.12);
+transform:translateY(100px);
+opacity:0;
+transition:.3s;
+z-index:100;
+font-size:12px;
+}
+
+.toast.show{
+transform:translateY(0);
+opacity:1;
+}
+
+.spinner{
+display:inline-block;
+width:13px;
+height:13px;
+border:2px solid rgba(0,255,136,.2);
+border-top-color:var(--green);
+border-radius:50%;
+animation:spin .7s linear infinite;
+vertical-align:-2px;
+margin-right:6px;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg)}
+}
+
+@media(max-width:900px){
+
+.stats{
+grid-template-columns:repeat(2,1fr);
+}
+
+.main-grid{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:600px){
+
+#dashboard{
+padding:10px;
+}
+
+header{
+flex-direction:column;
+align-items:flex-start;
+}
+
+.header-right{
+width:100%;
+justify-content:space-between;
+}
+
+.stats{
+grid-template-columns:1fr 1fr;
+}
+
+.search-row{
+flex-direction:column;
+}
+
+.refresh{
+width:100%;
+}
+
+.license-top{
+flex-direction:column;
+}
+
+}
+
+</style>
 </head>
 
 <body>
 
-  <!-- LOGIN -->
+<!-- LOGIN -->
 
-  <section id="loginScreen">
-    <div class="login-card">
+<section id="loginScreen">
 
-      <div class="logo">SAKSHAM</div>
+<div class="login-card">
 
-      <div class="subtitle">
-        SECURE LICENSE CONTROL PANEL
-      </div>
+<div class="logo">
+SAKSHAM
+</div>
 
-      <div class="login-form">
+<div class="subtitle">
+SECURE LICENSE CONTROL PANEL
+</div>
 
-        <label for="adminToken">
-          ADMIN TOKEN
-        </label>
+<div class="login-form">
 
-        <input
-          id="adminToken"
-          type="password"
-          placeholder="Enter admin token"
-          autocomplete="off"
-        >
+<label>ADMIN TOKEN</label>
 
-        <button
-          class="btn"
-          id="loginButton"
-          onclick="login()"
-        >
-          LOGIN
-        </button>
+<input
+id="adminToken"
+type="password"
+placeholder="Enter admin token"
+autocomplete="off">
 
-        <div
-          class="error"
-          id="loginError"
-        ></div>
+<button
+class="btn login-btn"
+id="loginButton"
+onclick="login()">
+LOGIN
+</button>
 
-      </div>
+<div
+id="loginError"
+class="error">
+</div>
 
-    </div>
-  </section>
+</div>
 
+</div>
 
-  <!-- DASHBOARD -->
+</section>
 
-  <section
-    id="dashboard"
-    class="hidden"
-  >
 
-    <div class="container">
+<!-- DASHBOARD -->
 
-      <header>
+<section
+id="dashboard"
+class="hidden">
 
-        <div class="brand">
-          SAKSHAM // LICENSE PANEL
-        </div>
+<div class="container">
 
-        <div class="online">
-          SYSTEM ONLINE
-        </div>
+<header>
 
-      </header>
+<div class="brand">
+SAKSHAM // CONTROL PANEL
+</div>
 
+<div class="header-right">
 
-      <div class="stats">
+<div class="online">
+SYSTEM ONLINE
+</div>
 
-        <div class="stat">
-          <div class="stat-title">
-            TOTAL LICENSES
-          </div>
+<button
+class="btn small-btn"
+onclick="logout()">
+LOGOUT
+</button>
 
-          <div
-            class="stat-value"
-            id="totalLicenses"
-          >
-            0
-          </div>
-        </div>
+</div>
 
-        <div class="stat">
-          <div class="stat-title">
-            ACTIVE LICENSES
-          </div>
+</header>
 
-          <div
-            class="stat-value"
-            id="activeLicenses"
-          >
-            0
-          </div>
-        </div>
 
-        <div class="stat">
-          <div class="stat-title">
-            EXPIRED / REVOKED
-          </div>
+<!-- STATS -->
 
-          <div
-            class="stat-value"
-            id="inactiveLicenses"
-          >
-            0
-          </div>
-        </div>
+<div class="stats">
 
-      </div>
+<div class="stat">
 
+<div class="stat-title">
+TOTAL LICENSES
+</div>
 
-      <div class="grid">
+<div
+class="stat-value"
+id="totalLicenses">
+0
+</div>
 
-        <!-- GENERATE -->
+</div>
 
-        <div class="card">
 
-          <div class="card-title">
-            GENERATE LICENSE
-          </div>
+<div class="stat">
 
-          <label for="days">
-            EXPIRY DAYS
-          </label>
+<div class="stat-title">
+ACTIVE
+</div>
 
-          <input
-            id="days"
-            type="number"
-            min="1"
-            max="3650"
-            value="30"
-          >
+<div
+class="stat-value"
+id="activeLicenses">
+0
+</div>
 
-          <button
-            class="btn generate-btn"
-            onclick="generateLicense()"
-          >
-            GENERATE KEY
-          </button>
+</div>
 
-        </div>
 
+<div class="stat">
 
-        <!-- LICENSE DATABASE -->
+<div class="stat-title">
+EXPIRED
+</div>
 
-        <div class="card">
+<div
+class="stat-value"
+id="expiredLicenses">
+0
+</div>
 
-          <div class="card-title">
-            LICENSE DATABASE
-          </div>
+</div>
 
-          <div
-            class="license-list"
-            id="licenseList"
-          >
-            <div class="empty">
-              Loading licenses...
-            </div>
-          </div>
 
-        </div>
+<div class="stat">
 
-      </div>
+<div class="stat-title">
+REVOKED
+</div>
 
-    </div>
+<div
+class="stat-value"
+id="revokedLicenses">
+0
+</div>
 
-  </section>
+</div>
 
+</div>
 
-  <div
-    class="toast"
-    id="toast"
-  ></div>
 
+<div class="main-grid">
 
-  <script>
-    let adminToken = localStorage.getItem(
-      "saksham_admin_token"
-    ) || "";
 
+<!-- GENERATOR -->
 
-    function showToast(message) {
-      const toast = document.getElementById("toast");
+<div class="card">
 
-      toast.textContent = message;
-      toast.classList.add("show");
+<div class="card-title">
+GENERATE LICENSE
+</div>
 
-      setTimeout(() => {
-        toast.classList.remove("show");
-      }, 2500);
-    }
+<label>
+USERNAME
+</label>
 
+<input
+id="username"
+placeholder="Enter username">
 
-    function setLoginLoading(loading) {
-      const button =
-        document.getElementById("loginButton");
+<label style="margin-top:14px;">
+EXPIRY DAYS
+</label>
 
-      button.disabled = loading;
+<input
+id="days"
+type="number"
+min="1"
+max="3650"
+value="30">
 
-      button.innerHTML = loading
-        ? '<span class="spinner"></span>VERIFYING...'
-        : 'LOGIN';
-    }
+<div class="quick">
 
+<button onclick="setDays(1)">
+1 DAY
+</button>
 
-    async function login() {
+<button onclick="setDays(7)">
+7 DAYS
+</button>
 
-      const input =
-        document.getElementById("adminToken");
+<button onclick="setDays(30)">
+30 DAYS
+</button>
 
-      const error =
-        document.getElementById("loginError");
+<button onclick="setDays(90)">
+90 DAYS
+</button>
 
-      const token =
-        input.value.trim();
+<button onclick="setDays(365)">
+1 YEAR
+</button>
 
-      error.textContent = "";
+<button onclick="setDays(3650)">
+10 YEARS
+</button>
 
-      if (!token) {
-        error.textContent =
-          "Please enter admin token.";
-        return;
-      }
+</div>
 
-      setLoginLoading(true);
+<button
+class="btn"
+style="width:100%;margin-top:15px;"
+onclick="generateLicense()">
+⚡ GENERATE KEY
+</button>
 
-      try {
+</div>
 
-        const response = await fetch(
-          "/api/admin/verify",
-          {
-            method: "GET",
-            headers: {
-              "x-admin-token": token
-            },
-            cache: "no-store"
-          }
-        );
 
-        const data =
-          await response.json();
+<!-- DATABASE -->
 
-        if (!response.ok || !data.authenticated) {
-          throw new Error(
-            data.message || "Invalid admin token"
-          );
-        }
+<div class="card">
 
-        adminToken = token;
+<div class="card-title">
+LICENSE DATABASE
+</div>
 
-        localStorage.setItem(
-          "saksham_admin_token",
-          adminToken
-        );
+<div class="search-row">
 
-        document
-          .getElementById("loginScreen")
-          .classList.add("hidden");
+<input
+id="search"
+placeholder="🔎 Search key or username..."
+oninput="renderLicenses()">
 
-        document
-          .getElementById("dashboard")
-          .classList.remove("hidden");
+<button
+class="btn refresh"
+onclick="loadLicenses()">
+↻ REFRESH
+</button>
 
-        await loadLicenses();
+</div>
 
-      } catch (error) {
+<div
+id="licenseList"
+class="license-list">
 
-        error.textContent =
-          error.message || "Login failed.";
+<div class="empty">
+Loading licenses...
+</div>
 
-      } finally {
+</div>
 
-        setLoginLoading(false);
+</div>
 
-      }
-    }
+</div>
 
 
-    async function apiFetch(url, options = {}) {
+<!-- FOOTER -->
 
-      const headers = {
-        ...(options.headers || {}),
-        "x-admin-token": adminToken
-      };
+<footer>
 
-      const response = await fetch(
-        url,
-        {
-          ...options,
-          headers,
-          cache: "no-store"
-        }
-      );
+<div class="footer-title">
+CONNECT WITH SAKSHAM
+</div>
 
-      if (response.status === 401) {
+<div class="footer-buttons">
 
-        localStorage.removeItem(
-          "saksham_admin_token"
-        );
+<a
+class="footer-btn"
+href="https://t.me/Sakshamabout_bot"
+target="_blank">
+🤖 TELEGRAM BOT
+</a>
 
-        adminToken = "";
+<button
+class="footer-btn"
+onclick="openContact()">
+📞 CONTACT
+</button>
 
-        location.reload();
+</div>
 
-        throw new Error("Session expired.");
+</footer>
 
-      }
+</div>
 
-      return response;
+</section>
 
-    }
 
+<!-- CONTACT MODAL -->
 
-    async function loadLicenses() {
+<div
+id="contactModal"
+class="modal hidden"
+onclick="closeContact(event)">
 
-      try {
+<div
+class="modal-box"
+onclick="event.stopPropagation()">
 
-        const response =
-          await apiFetch("/api/licenses");
+<div class="modal-title">
+CONTACT / SOCIALS
+</div>
 
-        const data =
-          await response.json();
+<a
+class="contact-link"
+href="https://t.me/Sakshamvibesyt"
+target="_blank">
+✈️ Telegram — @Sakshamvibesyt
+</a>
 
-        if (!data.success) {
-          throw new Error(
-            data.message || "Unable to load licenses"
-          );
-        }
+<a
+class="contact-link"
+href="https://www.instagram.com/sakshamadmin?stkn=cGQ2MTl0Z3FreTJs"
+target="_blank">
+📸 Instagram — @sakshamadmin
+</a>
 
-        renderLicenses(data.licenses);
+<a
+class="contact-link"
+href="https://youtube.com/@sakshamvibesyt?si=nVavGI8KI6w9H9_c"
+target="_blank">
+▶️ YouTube — @sakshamvibesyt
+</a>
 
-      } catch (error) {
+<button
+class="btn close"
+onclick="closeContact()">
+CLOSE
+</button>
 
-        showToast(error.message);
+</div>
 
-      }
-    }
+</div>
 
 
-    function renderLicenses(licenses) {
+<div
+id="toast"
+class="toast">
+</div>
 
-      const list =
-        document.getElementById("licenseList");
 
-      document.getElementById(
-        "totalLicenses"
-      ).textContent = licenses.length;
+<script>
 
+let adminToken =
+localStorage.getItem("saksham_admin_token") || "";
 
-      let active = 0;
-      let inactive = 0;
+let allLicenses = [];
 
-      licenses.forEach(license => {
 
-        const expired =
-          new Date(license.expiresAt) <= new Date();
+function showToast(message){
 
-        if (
-          !license.revoked &&
-          !expired
-        ) {
-          active++;
-        } else {
-          inactive++;
-        }
+const toast =
+document.getElementById("toast");
 
-      });
+toast.textContent = message;
 
+toast.classList.add("show");
 
-      document.getElementById(
-        "activeLicenses"
-      ).textContent = active;
+setTimeout(()=>{
+toast.classList.remove("show");
+},2500);
 
-      document.getElementById(
-        "inactiveLicenses"
-      ).textContent = inactive;
+}
 
 
-      if (!licenses.length) {
+function setLoginLoading(loading){
 
-        list.innerHTML =
-          '<div class="empty">No licenses generated yet.</div>';
+const button =
+document.getElementById("loginButton");
 
-        return;
-      }
+button.disabled = loading;
 
+button.innerHTML = loading
+? '<span class="spinner"></span>VERIFYING...'
+: 'LOGIN';
 
-      list.innerHTML = licenses
-        .slice()
-        .reverse()
-        .map(license => {
+}
 
-          const expired =
-            new Date(license.expiresAt) <= new Date();
 
-          let status = "ACTIVE";
+async function login(){
 
-          if (license.revoked) {
-            status = "REVOKED";
-          } else if (expired) {
-            status = "EXPIRED";
-          }
+const input =
+document.getElementById("adminToken");
 
-          return `
-            <div class="license">
+const error =
+document.getElementById("loginError");
 
-              <div>
+const token =
+input.value.trim();
 
-                <div class="license-key">
-                  ${escapeHtml(license.key)}
-                </div>
+error.textContent = "";
 
-                <div class="license-info">
-                  Status: ${status}
-                  <br>
-                  Expires:
-                  ${new Date(
-                    license.expiresAt
-                  ).toLocaleString()}
-                </div>
+if(!token){
 
-              </div>
+error.textContent =
+"Please enter admin token.";
 
-              <button
-                class="revoke"
-                onclick="revokeLicense('${encodeURIComponent(
-                  license.key
-                )}')"
-              >
-                REVOKE
-              </button>
+return;
 
-            </div>
-          `;
+}
 
-        })
-        .join("");
-    }
+setLoginLoading(true);
 
+try{
 
-    async function generateLicense() {
+const response =
+await fetch("/api/admin/verify",{
+method:"GET",
+headers:{
+"x-admin-token":token
+},
+cache:"no-store"
+});
 
-      const days =
-        Number(
-          document.getElementById("days").value
-        );
+const data =
+await response.json();
 
-      if (
-        !Number.isInteger(days) ||
-        days < 1 ||
-        days > 3650
-      ) {
-        showToast(
-          "Expiry must be between 1 and 3650 days."
-        );
-        return;
-      }
+if(!response.ok || !data.authenticated){
 
-      try {
+throw new Error(
+data.message || "Invalid admin token"
+);
 
-        const response =
-          await apiFetch(
-            "/api/licenses",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type":
-                  "application/json"
-              },
-              body: JSON.stringify({
-                days
-              })
-            }
-          );
+}
 
-        const data =
-          await response.json();
+adminToken = token;
 
-        if (!data.success) {
-          throw new Error(
-            data.message || "Generation failed"
-          );
-        }
+localStorage.setItem(
+"saksham_admin_token",
+adminToken
+);
 
-        showToast(
-          "License generated successfully."
-        );
+document
+.getElementById("loginScreen")
+.classList.add("hidden");
 
-        await loadLicenses();
+document
+.getElementById("dashboard")
+.classList.remove("hidden");
 
-      } catch (error) {
+await loadLicenses();
 
-        showToast(error.message);
+}catch(error){
 
-      }
-    }
+error.textContent =
+error.message || "Login failed.";
 
+}finally{
 
-    async function revokeLicense(encodedKey) {
+setLoginLoading(false);
 
-      const key =
-        decodeURIComponent(encodedKey);
+}
 
-      if (
-        !confirm(
-          "Revoke this license?"
-        )
-      ) {
-        return;
-      }
+}
 
-      try {
 
-        const response =
-          await apiFetch(
-            "/api/licenses/" +
-            encodeURIComponent(key),
-            {
-              method: "DELETE"
-            }
-          );
+async function apiFetch(url,options={}){
 
-        const data =
-          await response.json();
+const headers = {
+...(options.headers || {}),
+"x-admin-token":adminToken
+};
 
-        if (!data.success) {
-          throw new Error(
-            data.message || "Revoke failed"
-          );
-        }
+const response =
+await fetch(url,{
+...options,
+headers,
+cache:"no-store"
+});
 
-        showToast(
-          "License revoked."
-        );
+if(response.status === 401){
 
-        await loadLicenses();
+logout();
 
-      } catch (error) {
+throw new Error("Session expired.");
 
-        showToast(error.message);
+}
 
-      }
-    }
+return response;
 
+}
 
-    function escapeHtml(value) {
 
-      return String(value)
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
-    }
+async function loadLicenses(){
 
+try{
 
-    async function autoLogin() {
+const response =
+await apiFetch("/api/licenses");
 
-      if (!adminToken) {
-        return;
-      }
+const data =
+await response.json();
 
-      try {
+if(!data.success){
 
-        const response =
-          await fetch(
-            "/api/admin/verify",
-            {
-              headers: {
-                "x-admin-token":
-                  adminToken
-              },
-              cache: "no-store"
-            }
-          );
+throw new Error(
+data.message || "Unable to load licenses"
+);
 
-        const data =
-          await response.json();
+}
 
-        if (
-          response.ok &&
-          data.authenticated
-        ) {
+allLicenses =
+data.licenses || [];
 
-          document
-            .getElementById("loginScreen")
-            .classList.add("hidden");
+renderLicenses();
 
-          document
-            .getElementById("dashboard")
-            .classList.remove("hidden");
+}catch(error){
 
-          await loadLicenses();
+showToast(error.message);
 
-        } else {
+}
 
-          localStorage.removeItem(
-            "saksham_admin_token"
-          );
+}
 
-          adminToken = "";
 
-        }
+function renderLicenses(){
 
-      } catch (error) {
+const list =
+document.getElementById("licenseList");
 
-        console.log(
-          "Auto login unavailable"
-        );
+const search =
+document.getElementById("search")
+.value
+.trim()
+.toLowerCase();
 
-      }
-    }
+const filtered =
+allLicenses.filter(license =>
+license.key.toLowerCase().includes(search) ||
+license.username.toLowerCase().includes(search)
+);
 
+let active=0;
+let expired=0;
+let revoked=0;
 
-    document
-      .getElementById("adminToken")
-      .addEventListener(
-        "keydown",
-        event => {
+allLicenses.forEach(license=>{
 
-          if (event.key === "Enter") {
-            login();
-          }
+if(license.revoked){
 
-        }
-      );
+revoked++;
 
+}else if(
+new Date(license.expiresAt) <= new Date()
+){
 
-    autoLogin();
-  </script>
+expired++;
+
+}else{
+
+active++;
+
+}
+
+});
+
+document.getElementById(
+"totalLicenses"
+).textContent=allLicenses.length;
+
+document.getElementById(
+"activeLicenses"
+).textContent=active;
+
+document.getElementById(
+"expiredLicenses"
+).textContent=expired;
+
+document.getElementById(
+"revokedLicenses"
+).textContent=revoked;
+
+
+if(!filtered.length){
+
+list.innerHTML=
+'<div class="empty">No licenses found.</div>';
+
+return;
+
+}
+
+
+list.innerHTML =
+filtered
+.slice()
+.reverse()
+.map(license=>{
+
+let status="ACTIVE";
+let bad=false;
+
+if(license.revoked){
+
+status="REVOKED";
+bad=true;
+
+}else if(
+new Date(license.expiresAt)<=new Date()
+){
+
+status="EXPIRED";
+bad=true;
+
+}
+
+return `
+
+<div class="license">
+
+<div class="license-top">
+
+<div>
+
+<div class="license-key">
+${escapeHtml(license.key)}
+</div>
+
+<div class="username">
+👤 ${escapeHtml(license.username)}
+</div>
+
+</div>
+
+<div class="status ${bad?"bad":""}">
+${status}
+</div>
+
+</div>
+
+<div class="license-info">
+
+Created:
+${formatDate(license.createdAt)}
+
+<br>
+
+Expires:
+${formatDate(license.expiresAt)}
+
+</div>
+
+<div class="actions">
+
+<button
+class="action copy"
+onclick="copyKey('${license.key}')">
+📋 COPY KEY
+</button>
+
+<button
+class="action revoke"
+onclick="revokeLicense('${encodeURIComponent(license.key)}')">
+🗑 REVOKE
+</button>
+
+</div>
+
+</div>
+
+`;
+
+})
+.join("");
+
+}
+
+
+async function generateLicense(){
+
+const username =
+document.getElementById("username")
+.value.trim() || "Unassigned";
+
+const days =
+Number(
+document.getElementById("days").value
+);
+
+if(
+!Number.isInteger(days) ||
+days<1 ||
+days>3650
+){
+
+showToast(
+"Expiry must be 1-3650 days."
+);
+
+return;
+
+}
+
+try{
+
+const response =
+await apiFetch(
+"/api/licenses",
+{
+method:"POST",
+headers:{
+"Content-Type":
+"application/json"
+},
+body:JSON.stringify({
+username,
+days
+})
+}
+);
+
+const data =
+await response.json();
+
+if(!data.success){
+
+throw new Error(
+data.message || "Generation failed"
+);
+
+}
+
+showToast(
+"✓ License generated successfully"
+);
+
+document.getElementById(
+"username"
+).value="";
+
+await loadLicenses();
+
+}catch(error){
+
+showToast(error.message);
+
+}
+
+}
+
+
+function setDays(days){
+
+document.getElementById(
+"days"
+).value=days;
+
+}
+
+
+async function revokeLicense(encodedKey){
+
+const key =
+decodeURIComponent(encodedKey);
+
+if(!confirm(
+"Revoke this license?"
+)){
+
+return;
+
+}
+
+try{
+
+const response =
+await apiFetch(
+"/api/licenses/" +
+encodeURIComponent(key),
+{
+method:"DELETE"
+}
+);
+
+const data =
+await response.json();
+
+if(!data.success){
+
+throw new Error(
+data.message || "Revoke failed"
+);
+
+}
+
+showToast(
+"License revoked successfully"
+);
+
+await loadLicenses();
+
+}catch(error){
+
+showToast(error.message);
+
+}
+
+}
+
+
+async function copyKey(key){
+
+try{
+
+await navigator.clipboard.writeText(key);
+
+showToast("✓ Key copied");
+
+}catch{
+
+showToast("Copy failed");
+
+}
+
+}
+
+
+function formatDate(date){
+
+return new Date(date)
+.toLocaleString();
+
+}
+
+
+function escapeHtml(value){
+
+return String(value)
+.replaceAll("&","&amp;")
+.replaceAll("<","&lt;")
+.replaceAll(">","&gt;")
+.replaceAll('"',"&quot;")
+.replaceAll("'","&#039;");
+
+}
+
+
+function openContact(){
+
+document
+.getElementById("contactModal")
+.classList.remove("hidden");
+
+}
+
+
+function closeContact(event){
+
+if(
+!event ||
+event.target.id==="contactModal"
+){
+
+document
+.getElementById("contactModal")
+.classList.add("hidden");
+
+}
+
+}
+
+
+function logout(){
+
+localStorage.removeItem(
+"saksham_admin_token"
+);
+
+adminToken="";
+
+location.reload();
+
+}
+
+
+async function autoLogin(){
+
+if(!adminToken){
+
+return;
+
+}
+
+try{
+
+const response =
+await fetch(
+"/api/admin/verify",
+{
+headers:{
+"x-admin-token":
+adminToken
+},
+cache:"no-store"
+}
+);
+
+const data =
+await response.json();
+
+if(
+response.ok &&
+data.authenticated
+){
+
+document
+.getElementById("loginScreen")
+.classList.add("hidden");
+
+document
+.getElementById("dashboard")
+.classList.remove("hidden");
+
+await loadLicenses();
+
+}else{
+
+localStorage.removeItem(
+"saksham_admin_token"
+);
+
+adminToken="";
+
+}
+
+}catch{
+
+localStorage.removeItem(
+"saksham_admin_token"
+);
+
+adminToken="";
+
+}
+
+}
+
+
+document
+.getElementById("adminToken")
+.addEventListener(
+"keydown",
+event=>{
+
+if(event.key==="Enter"){
+login();
+}
+
+}
+);
+
+
+autoLogin();
+
+</script>
 
 </body>
 </html>
