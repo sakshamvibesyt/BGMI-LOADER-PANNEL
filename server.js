@@ -5,11 +5,11 @@ const path = require("path");
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Render Environment Variable
 const ADMIN_TOKEN = process.env.ADMIN_TOKEN;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
 app.use(express.static(path.join(__dirname, "public")));
 
 const licenses = new Map();
@@ -30,13 +30,10 @@ function isAdmin(req) {
   );
 }
 
-
-/* =========================
-   ADMIN LOGIN CHECK
-========================= */
-
+/*
+  ADMIN LOGIN CHECK
+*/
 app.get("/api/admin/verify", (req, res) => {
-
   if (!isAdmin(req)) {
     return res.status(401).json({
       success: false,
@@ -50,16 +47,12 @@ app.get("/api/admin/verify", (req, res) => {
     authenticated: true,
     message: "Authentication successful"
   });
-
 });
 
-
-/* =========================
-   GENERATE LICENSE
-========================= */
-
+/*
+  GENERATE LICENSE
+*/
 app.post("/api/licenses", (req, res) => {
-
   if (!isAdmin(req)) {
     return res.status(401).json({
       success: false,
@@ -69,11 +62,7 @@ app.post("/api/licenses", (req, res) => {
 
   const days = Number(req.body.days || 30);
 
-  if (
-    !Number.isInteger(days) ||
-    days < 1 ||
-    days > 3650
-  ) {
+  if (!Number.isInteger(days) || days < 1 || days > 3650) {
     return res.status(400).json({
       success: false,
       message: "Invalid expiry days"
@@ -83,7 +72,7 @@ app.post("/api/licenses", (req, res) => {
   const key = generateKey();
 
   const license = {
-    key: key,
+    key,
     createdAt: new Date().toISOString(),
     expiresAt: new Date(
       Date.now() + days * 24 * 60 * 60 * 1000
@@ -95,18 +84,14 @@ app.post("/api/licenses", (req, res) => {
 
   res.json({
     success: true,
-    license: license
+    license
   });
-
 });
 
-
-/* =========================
-   GET LICENSES
-========================= */
-
+/*
+  GET ALL LICENSES
+*/
 app.get("/api/licenses", (req, res) => {
-
   if (!isAdmin(req)) {
     return res.status(401).json({
       success: false,
@@ -118,16 +103,12 @@ app.get("/api/licenses", (req, res) => {
     success: true,
     licenses: Array.from(licenses.values())
   });
-
 });
 
-
-/* =========================
-   DELETE LICENSE
-========================= */
-
+/*
+  DELETE / REVOKE LICENSE
+*/
 app.delete("/api/licenses/:key", (req, res) => {
-
   if (!isAdmin(req)) {
     return res.status(401).json({
       success: false,
@@ -148,18 +129,14 @@ app.delete("/api/licenses/:key", (req, res) => {
 
   res.json({
     success: true,
-    message: "License revoked successfully"
+    message: "License deleted"
   });
-
 });
 
-
-/* =========================
-   CLIENT LICENSE VERIFY
-========================= */
-
+/*
+  LICENSE VERIFY
+*/
 app.post("/api/license/verify", (req, res) => {
-
   const key = String(req.body.key || "").trim();
 
   if (!key) {
@@ -202,41 +179,33 @@ app.post("/api/license/verify", (req, res) => {
     message: "License valid",
     expiresAt: license.expiresAt
   });
-
 });
 
-
-/* =========================
-   SERVER STATUS
-========================= */
-
+/*
+  STATUS
+*/
 app.get("/api/status", (req, res) => {
-
   res.json({
     online: true,
-    service: "Cyber License Panel"
+    service: "License Panel"
   });
-
 });
 
-
-/* =========================
-   FRONTEND
-========================= */
-
+/*
+  FRONTEND
+*/
 app.get("*", (req, res) => {
-
   res.sendFile(
     path.join(__dirname, "public", "index.html")
   );
-
 });
 
-
+/*
+  START SERVER
+*/
 app.listen(PORT, () => {
-
+  console.log(`License Panel running on port ${PORT}`);
   console.log(
-    `Cyber License Panel running on port ${PORT}`
+    `ADMIN_TOKEN configured: ${Boolean(ADMIN_TOKEN)}`
   );
-
 });
