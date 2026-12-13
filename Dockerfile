@@ -27,7 +27,4 @@ RUN mkdir -p writable/cache writable/logs writable/session writable/uploads \
     && chown -R www-data:www-data /var/www/html \
     && chmod -R 775 /var/www/html/writable
 
-RUN sed -ri -e 's/Listen 80/Listen ${PORT:-80}/g' /etc/apache2/ports.conf \
-    -e 's/:80/:${PORT:-80}/g' /etc/apache2/sites-available/000-default.conf
-
-CMD ["sh", "-c", "sed -ri -e \"s/Listen 80/Listen ${PORT:-80}/g\" /etc/apache2/ports.conf -e \"s/:80/:${PORT:-80}/g\" /etc/apache2/sites-available/000-default.conf && apache2-foreground"]
+CMD ["sh", "-c", "P=${PORT:-80}; printf \"Listen %s\n\" \"$P\" > /etc/apache2/ports.conf && sed -ri \"s/:80/:$P/g\" /etc/apache2/sites-available/000-default.conf && exec apache2-foreground"]
