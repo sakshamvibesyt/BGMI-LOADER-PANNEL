@@ -21,7 +21,10 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-av
     -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/conf-available/*.conf \
     && sed -ri -e 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
 
-RUN if [ -f composer.json ]; then composer update --no-dev --optimize-autoloader --no-interaction; fi
+RUN if [ -f composer.json ]; then \
+    php -r '$j=json_decode(file_get_contents("composer.json"),true); $j["require"]["codeigniter4/framework"]="~4.1.0"; file_put_contents("composer.json",json_encode($j,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));' \
+    && composer update --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs; \
+    fi
 
 RUN mkdir -p writable/cache writable/logs writable/session writable/uploads \
     && chown -R www-data:www-data /var/www/html \
