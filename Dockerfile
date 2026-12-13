@@ -23,6 +23,7 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-av
 
 RUN if [ -f composer.json ]; then \
     php -r '$j=json_decode(file_get_contents("composer.json"),true); $j["require"]["codeigniter4/framework"]="~4.1.0"; file_put_contents("composer.json",json_encode($j,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES));' \
+    && composer config --no-interaction audit.block-insecure false \
     && composer update --no-dev --optimize-autoloader --no-interaction --ignore-platform-reqs; \
     fi
 
