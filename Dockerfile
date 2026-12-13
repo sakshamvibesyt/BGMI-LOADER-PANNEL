@@ -17,6 +17,10 @@ WORKDIR /var/www/html
 
 COPY . /var/www/html
 
+RUN if [ -f app/Controllers/Auth.php ]; then \
+    php -r '$c=file_get_contents("app/Controllers/Auth.php"); if(strpos($c,"protected \$userModel;")===false){ $c=preg_replace("/(protected\s+\\\$user\s*;)/","\$1\n    protected \$userModel;",$c,1); file_put_contents("app/Controllers/Auth.php",$c); }'; \
+    fi
+
 ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
 RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
     -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/conf-available/*.conf \
