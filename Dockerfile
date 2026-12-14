@@ -1,21 +1,24 @@
 
 FROM php:8.3-apache
 
-# Install required system libraries and MongoDB PHP extension
+# Install required system libraries and PHP extensions
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
     unzip \
     libssl-dev \
     pkg-config \
     libcurl4-openssl-dev \
+    libicu-dev \
+    && docker-php-ext-install intl \
     && pecl install mongodb-2.5.10 \
     && docker-php-ext-enable mongodb \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Composer
+# Copy Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
+# Set working directory
 WORKDIR /var/www/html
 
 # Copy project files
