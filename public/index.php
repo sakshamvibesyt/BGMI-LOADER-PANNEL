@@ -1,37 +1,50 @@
+
 <?php
 
-// Path to the front controller (this file)
+use CodeIgniter\Boot;
+use Config\Paths;
+
+/*
+ * CHECK PHP VERSION
+ */
+
+$minPhpVersion = '8.2';
+
+if (version_compare(PHP_VERSION, $minPhpVersion, '<')) {
+    $message = sprintf(
+        'Your PHP version must be %s or higher to run CodeIgniter. Current version: %s',
+        $minPhpVersion,
+        PHP_VERSION,
+    );
+
+    header('HTTP/1.1 503 Service Unavailable.', true, 503);
+    echo $message;
+
+    exit(1);
+}
+
+/*
+ * SET THE CURRENT DIRECTORY
+ */
+
 define('FCPATH', __DIR__ . DIRECTORY_SEPARATOR);
 
+if (getcwd() . DIRECTORY_SEPARATOR !== FCPATH) {
+    chdir(FCPATH);
+}
+
 /*
- *---------------------------------------------------------------
  * BOOTSTRAP THE APPLICATION
- *---------------------------------------------------------------
- * This process sets up the path constants, loads and registers
- * our autoloader, along with Composer's, loads our constants
- * and fires up an environment-specific bootstrapping.
  */
 
-// Ensure the current directory is pointing to the front controller's directory
-chdir(__DIR__);
+require FCPATH . '../app/Config/Paths.php';
 
-// Load our paths config file
-// This is the line that might need to be changed, depending on your folder structure.
-$pathsConfig = FCPATH . '../app/Config/Paths.php';
-// ^^^ Change this if you move your application folder
-require realpath($pathsConfig) ?: $pathsConfig;
-
-$paths = new Config\Paths();
-
-// Location of the framework bootstrap file.
-$bootstrap = rtrim($paths->systemDirectory, '\\/ ') . DIRECTORY_SEPARATOR . 'bootstrap.php';
-$app       = require realpath($bootstrap) ?: $bootstrap;
+$paths = new Paths();
 
 /*
- *---------------------------------------------------------------
- * LAUNCH THE APPLICATION
- *---------------------------------------------------------------
- * Now that everything is setup, it's time to actually fire
- * up the engines and make this app do its thang.
+ * LOAD THE FRAMEWORK BOOTSTRAP FILE
  */
-$app->run();
+
+require $paths->systemDirectory . '/Boot.php';
+
+exit(Boot::bootWeb($paths));
