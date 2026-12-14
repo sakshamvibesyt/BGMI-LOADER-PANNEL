@@ -25,7 +25,9 @@ WORKDIR /var/www/html
 COPY . /var/www/html
 
 # Install PHP dependencies and configure Apache
-RUN composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader \
+RUN php -m | grep -i intl \
+    && php -m | grep -i mongodb \
+    && composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader \
     && chown -R www-data:www-data writable \
     && sed -ri -e 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf
 
