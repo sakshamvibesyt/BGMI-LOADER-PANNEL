@@ -1,14 +1,6 @@
 <?php
-
 namespace App\Models;
-
-use CodeIgniter\Model;
-
-class Server extends Model
+class Server extends MongoModel
 {
-    /*=================================================================*/
-    
-    protected $table      = 'modname';
-    protected $allowedFields = ['modname'];
-    
+ protected string $table='modname'; protected string $primaryKey='id'; protected array $allowedFields=['modname'];
 }

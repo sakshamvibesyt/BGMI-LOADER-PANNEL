@@ -1,14 +1,6 @@
 <?php
-
 namespace App\Models;
-
-use CodeIgniter\Model;
-
-class _ftext extends Model
+class _ftext extends MongoModel
 {
-    /*=================================================================*/
-    
-    protected $table      = '_ftext';
-    protected $allowedFields = ['_status','_ftext'];
-    
+ protected string $table='_ftext'; protected string $primaryKey='id'; protected array $allowedFields=['_status','_ftext'];
 }

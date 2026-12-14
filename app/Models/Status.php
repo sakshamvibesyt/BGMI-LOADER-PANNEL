@@ -1,14 +1,6 @@
 <?php
-
 namespace App\Models;
-
-use CodeIgniter\Model;
-
-class Status extends Model
+class Status extends MongoModel
 {
-    /*=================================================================*/
-    
-    protected $table      = 'onoff';
-    protected $allowedFields = ['modname','status','myinput'];
-    
+ protected string $table='onoff'; protected string $primaryKey='id'; protected array $allowedFields=['status','myinput'];
 }
