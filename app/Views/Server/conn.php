@@ -1,9 +1,9 @@
 <?php
 
 $servername = "localhost";
-$dbname = "sandipvippanelsi_00";
-$username = "sandipvippanelsi_00";
-$password = "sandipvippanelsi_00";
+$dbname = "Dramaxpannel001";
+$username = "Dramaxpannel001";
+$password = "Dramaxpannel001";
 
 $conn = mysqli_connect($servername,$username,$password,$dbname);
 
