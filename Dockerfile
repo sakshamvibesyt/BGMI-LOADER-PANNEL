@@ -1,6 +1,6 @@
-
 FROM php:8.3-apache
 
+# Install only the libraries needed to compile the MongoDB PHP extension.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git unzip libssl-dev pkg-config libcurl4-openssl-dev \
     && pecl install mongodb-1.21.2 \
